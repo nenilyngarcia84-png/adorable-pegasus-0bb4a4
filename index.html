@@ -1,126 +1,694 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@nenilyngarcia84-png — GitHub Profile</title>
-    <meta
-      name="description"
-      content="The GitHub profile and project showcase of nenilyngarcia84-png."
-    />
-    <meta property="og:title" content="@nenilyngarcia84-png" />
-    <meta
-      property="og:description"
-      content="Creator, builder, and lifelong learner."
-    />
-    <meta property="og:type" content="profile" />
-    <meta name="twitter:card" content="summary" />
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARCADE88">
+<title>ARCADE88 — Mobile Game Lobby</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --card: #151c2e;
+    --card2: #1c253d;
+    --accent: #f59e0b;
+    --accent2: #ec4899;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 80px;
+    overflow-x: hidden;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 15, 25, 0.94);
+    backdrop-filter: blur(10px);
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-size: 1.35rem; font-weight: 900; letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #fbbf24, #f472b6);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .wallet {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card2); padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    font-weight: 700; font-size: 0.95rem;
+  }
+  .wallet span { color: #fbbf24; }
+  .refill-btn {
+    background: var(--green); color: #052e16; border: none;
+    border-radius: 999px; padding: 3px 8px; font-weight: 800; font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .banner {
+    margin: 12px 16px;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #312e81, #701a75 60%, #9d174d);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .banner h2 { font-size: 1.15rem; margin-bottom: 4px; }
+  .banner p { font-size: 0.8rem; color: #e2e8f0; }
+  .banner-badge {
+    background: #fbbf24; color: #1e1b4b; font-weight: 900;
+    padding: 6px 10px; border-radius: 10px; font-size: 0.8rem; text-align: center;
+  }
+  .stake-bar {
+    margin: 0 16px 12px;
+    background: var(--card);
+    padding: 10px 12px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .stake-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+  .stake-btns { display: flex; gap: 5px; }
+  .stake-btn {
+    background: var(--card2); color: var(--text); border: 1px solid rgba(255,255,255,0.1);
+    padding: 5px 10px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+  }
+  .stake-btn.active {
+    background: var(--accent); color: #0b0f19; border-color: var(--accent);
+  }
+  .tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 12px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    background: var(--card); color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 7px 14px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .tab.active {
+    background: linear-gradient(90deg, #f59e0b, #ec4899);
+    color: #fff; border-color: transparent;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .game-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+    position: relative;
+  }
+  .game-card:active { transform: scale(0.95); border-color: var(--accent); }
+  .game-icon {
+    font-size: 2rem; margin-bottom: 6px; display: block;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+  }
+  .game-title { font-size: 0.78rem; font-weight: 700; line-height: 1.2; }
+  .game-tag {
+    position: absolute; top: 6px; right: 6px;
+    font-size: 0.6rem; font-weight: 800; padding: 2px 5px; border-radius: 5px;
+    background: rgba(245, 158, 11, 0.2); color: #fbbf24;
+  }
+  .feed-section {
+    margin: 18px 16px 0;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .feed-header {
+    font-size: 0.82rem; font-weight: 800; color: var(--muted);
+    margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .feed-list { display: flex; flex-direction: column; gap: 6px; max-height: 130px; overflow-y: auto; }
+  .feed-item {
+    font-size: 0.78rem; display: flex; justify-content: space-between;
+    background: rgba(255,255,255,0.03); padding: 6px 8px; border-radius: 8px;
+  }
+  .feed-win { color: var(--green); font-weight: 700; }
+  .feed-loss { color: var(--muted); }
+  .modal {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(5, 8, 17, 0.92);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 420px;
+    background: var(--card);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .modal-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .modal-title { font-size: 1.1rem; font-weight: 800; }
+  .close-btn {
+    background: var(--card2); color: var(--text); border: none;
+    width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
+  }
+  .stage {
+    background: #0b0f19;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    min-height: 190px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 14px;
+  }
+  .reels { display: flex; gap: 10px; font-size: 2.6rem; margin: 10px 0; }
+  .reel {
+    width: 68px; height: 76px; background: var(--card2); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+  .choice-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .choice-btn {
+    background: var(--card2); color: var(--text);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 10px 14px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    min-width: 72px;
+  }
+  .choice-btn.selected { background: var(--blue); border-color: var(--blue); }
+  .play-btn {
+    width: 100%;
+    background: linear-gradient(90deg, #f59e0b, #ec4899);
+    color: #fff; border: none; border-radius: 12px;
+    padding: 13px; font-size: 1rem; font-weight: 900; cursor: pointer;
+  }
+  .play-btn:disabled { opacity: 0.5; }
+  .result-msg { margin-top: 10px; font-weight: 800; font-size: 0.95rem; min-height: 22px; }
+  .mines-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 260px; }
+  .mine-tile {
+    aspect-ratio: 1; background: var(--card2); border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
+    font-size: 1.4rem; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .mine-tile.safe { background: rgba(16, 185, 129, 0.25); border-color: var(--green); }
+  .mine-tile.boom { background: rgba(239, 68, 68, 0.3); border-color: var(--red); }
+</style>
+</head>
+<body>
 
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
-    <meta name="theme-color" content="#0f6b52" />
-  </head>
+<header>
+  <div class="logo">ARCADE88</div>
+  <div class="wallet">
+    🪙 <span id="coins">1000</span>
+    <button class="refill-btn" onclick="refillCoins()">+500</button>
+  </div>
+</header>
 
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<div class="banner">
+  <div>
+    <h2>21 Arcade Mini-Games</h2>
+    <p>Pick your multiplier & tap any game</p>
+  </div>
+  <div class="banner-badge">LIVE<br>LOBBY</div>
+</div>
 
-    <div class="toolbar" hidden id="toolbar">
-      <button type="button" class="toolbar__button" id="theme-toggle">
-        <svg class="icon icon--light" aria-hidden="true"><use href="#icon-sun" /></svg>
-        <svg class="icon icon--dark" aria-hidden="true"><use href="#icon-moon" /></svg>
-        <span class="sr-only" id="theme-toggle-label">Switch theme</span>
-      </button>
-      <button type="button" class="toolbar__button" id="copy-link">
-        <svg class="icon" aria-hidden="true" id="copy-link-icon"><use href="#icon-copy" /></svg>
-        <span class="sr-only">Copy link to this page</span>
-      </button>
-      <span class="sr-only" role="status" id="copy-status"></span>
+<div class="stake-bar">
+  <div class="stake-label">STAKE: <strong id="stakeDisplay" style="color:#fbbf24">10</strong> 🪙</div>
+  <div class="stake-btns">
+    <button class="stake-btn active" onclick="setMult(1, this)">1x</button>
+    <button class="stake-btn" onclick="setMult(2, this)">2x</button>
+    <button class="stake-btn" onclick="setMult(5, this)">5x</button>
+    <button class="stake-btn" onclick="setMult(10, this)">10x</button>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" onclick="filterGames('all', this)">All (21)</button>
+  <button class="tab" onclick="filterGames('slots', this)">Slots</button>
+  <button class="tab" onclick="filterGames('instant', this)">Instant</button>
+  <button class="tab" onclick="filterGames('cards', this)">Cards & Dice</button>
+  <button class="tab" onclick="filterGames('arcade', this)">Arcade</button>
+</div>
+
+<div class="grid" id="gameGrid"></div>
+
+<div class="feed-section">
+  <div class="feed-header"><span class="dot"></span> RECENT ACTIVITY</div>
+  <div class="feed-list" id="feedList"></div>
+</div>
+
+<div class="modal" id="gameModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div class="modal-title" id="modalTitle">Game</div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
     </div>
+    <div class="stage" id="gameStage"></div>
+    <button class="play-btn" id="actionBtn">PLAY</button>
+    <div class="result-msg" id="resultMsg" style="text-align:center;"></div>
+  </div>
+</div>
 
-    <div class="page">
-      <header class="profile">
-        <img
-          class="profile__avatar"
-          src="https://github.com/nenilyngarcia84-png.png"
-          alt="GitHub avatar for nenilyngarcia84-png"
-          width="60"
-          height="60"
-        />
+<script>
+const GAMES = [
+  { id: 1, name: "Super 777", icon: "🎰", cat: "slots", type: "slot", tag: "HOT", syms: ["7️⃣","💎","🍒","🔔","🍋"] },
+  { id: 2, name: "Scatter Gold", icon: "👑", cat: "slots", type: "slot", tag: "21x", syms: ["👑","💰","🪙","⚡","🏆"] },
+  { id: 3, name: "Dragon Spin", icon: "🐉", cat: "slots", type: "slot", tag: "NEW", syms: ["🐉","🧧","🏮","🔥","💎"] },
+  { id: 4, name: "Lucky Gems", icon: "💎", cat: "slots", type: "slot", tag: "", syms: ["💎","🔮","💠","⭐","👑"] },
+  { id: 5, name: "Fruit Mania", icon: "🍉", cat: "slots", type: "slot", tag: "", syms: ["🍉","🍇","🍓","🍊","🍒"] },
+  { id: 6, name: "Mines Rush", icon: "💣", cat: "instant", type: "mines", tag: "HOT" },
+  { id: 7, name: "Rocket Crash", icon: "🚀", cat: "instant", type: "crash", tag: "TOP" },
+  { id: 8, name: "Coin Flip", icon: "🪙", cat: "instant", type: "flip", tag: "" },
+  { id: 9, name: "Lucky Wheel", icon: "🎡", cat: "instant", type: "wheel", tag: "" },
+  { id: 10, name: "Plinko Drop", icon: "🔵", cat: "instant", type: "wheel", tag: "" },
+  { id: 11, name: "High Low", icon: "🃏", cat: "cards", type: "hilo", tag: "" },
+  { id: 12, name: "Baccarat Mini", icon: "🎴", cat: "cards", type: "choice3", tag: "PRO", opts: ["Player","Banker","Tie"] },
+  { id: 13, name: "Dragon Tiger", icon: "🐯", cat: "cards", type: "choice3", tag: "", opts: ["Dragon","Tiger","Tie"] },
+  { id: 14, name: "Sic Bo Dice", icon: "🎲", cat: "cards", type: "dice", tag: "" },
+  { id: 15, name: "Lucky 21", icon: "♠️", cat: "cards", type: "hilo", tag: "" },
+  { id: 16, name: "Color Game", icon: "🎨", cat: "arcade", type: "color", tag: "HOT" },
+  { id: 17, name: "Penalty Kick", icon: "⚽", cat: "arcade", type: "choice3", tag: "", opts: ["Left","Center","Right"] },
+  { id: 18, name: "Treasure Box", icon: "🎁", cat: "arcade", type: "choice3", tag: "", opts: ["Box 1","Box 2","Box 3"] },
+  { id: 19, name: "Fish Hunter", icon: "🐠", cat: "arcade", type: "wheel", tag: "" },
+  { id: 20, name: "Space Dodge", icon: "🛸", cat: "arcade", type: "crash", tag: "" },
+  { id: 21, name: "Jackpot Vault", icon: "🔐", cat: "slots", type: "slot", tag: "MAX", syms: ["🔐","💵","💳","🏆","💎"] }
+];
 
-        <h1 class="profile__name">@nenilyngarcia84-png</h1>
-        <p class="profile__tagline">
-          Building in public, learning every day, and turning ideas into useful projects.
-        </p>
-        <p class="profile__meta">GitHub creator</p>
-      </header>
+let coins = parseInt(localStorage.getItem("arcade88_coins") || "1000", 10);
+let mult = 1;
+const baseStake = 10;
+let activeGame = null;
+let selectedOpt = 0;
+let feed = JSON.parse(localStorage.getItem("arcade88_feed") || "[]");
 
-      <main id="main">
-        <nav aria-label="My links">
-          <ul class="links">
-            <li>
-              <a class="link" href="https://github.com/nenilyngarcia84-png">
-                <span class="link__index" aria-hidden="true">01</span>
-                <span class="link__body">
-                  <span class="link__title">GitHub profile</span>
-                  <span class="link__meta">Repositories, activity, and contributions</span>
-                </span>
-                <svg class="icon link__arrow" aria-hidden="true"><use href="#icon-arrow" /></svg>
-              </a>
-            </li>
-            <li>
-              <a class="link" href="https://github.com/nenilyngarcia84-png?tab=repositories">
-                <span class="link__index" aria-hidden="true">02</span>
-                <span class="link__body">
-                  <span class="link__title">Projects</span>
-                  <span class="link__meta">Explore everything I’m building</span>
-                </span>
-                <svg class="icon link__arrow" aria-hidden="true"><use href="#icon-arrow" /></svg>
-              </a>
-            </li>
-            <li>
-              <a class="link" href="https://github.com/nenilyngarcia84-png/adorable-pegasus-0bb4a4">
-                <span class="link__index" aria-hidden="true">03</span>
-                <span class="link__body">
-                  <span class="link__title">This website</span>
-                  <span class="link__meta">View the source on GitHub</span>
-                </span>
-                <svg class="icon link__arrow" aria-hidden="true"><use href="#icon-arrow" /></svg>
-              </a>
-            </li>
-          </ul>
-        </nav>
+function saveState() {
+  localStorage.setItem("arcade88_coins", String(coins));
+  localStorage.setItem("arcade88_feed", JSON.stringify(feed.slice(0, 15)));
+  document.getElementById("coins").textContent = coins.toLocaleString();
+}
 
-        <section class="elsewhere" aria-labelledby="elsewhere-heading">
-          <h2 class="label" id="elsewhere-heading">Elsewhere</h2>
-          <ul class="elsewhere__list">
-            <li><a href="https://github.com/nenilyngarcia84-png">GitHub</a></li>
-          </ul>
-        </section>
-      </main>
+function addFeed(gameName, delta) {
+  const entry = {
+    game: gameName,
+    delta,
+    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  };
+  feed.unshift(entry);
+  saveState();
+  renderFeed();
+}
 
-      <footer class="footer">
-        <p>Built and published on <a href="https://pages.github.com">GitHub Pages</a></p>
-      </footer>
+function renderFeed() {
+  const list = document.getElementById("feedList");
+  if (!feed.length) {
+    list.innerHTML = '<div class="feed-item"><span>Welcome to ARCADE88! Tap any game to play.</span><span class="feed-win">+1000 🪙</span></div>';
+    return;
+  }
+  list.innerHTML = feed.slice(0, 8).map(f => `
+    <div class="feed-item">
+      <span><strong>${f.game}</strong> <small style="color:#64748b">(${f.time})</small></span>
+      <span class="${f.delta >= 0 ? 'feed-win' : 'feed-loss'}">${f.delta >= 0 ? '+' + f.delta : f.delta} 🪙</span>
     </div>
+  `).join("");
+}
 
-    <script src="script.js"></script>
+function setMult(m, btn) {
+  mult = m;
+  document.querySelectorAll(".stake-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("stakeDisplay").textContent = baseStake * mult;
+}
 
-    <svg class="sprite" aria-hidden="true" focusable="false">
-      <defs>
-        <symbol id="icon-arrow" viewBox="0 0 24 24">
-          <path d="M8 16 16 8" /><path d="M9.5 8H16v6.5" />
-        </symbol>
-        <symbol id="icon-sun" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="4.25" /><path d="M12 2.5v2.25M12 19.25v2.25M4.22 4.22l1.6 1.6M18.18 18.18l1.6 1.6M2.5 12h2.25M19.25 12h2.25M4.22 19.78l1.6-1.6M18.18 5.82l1.6-1.6" />
-        </symbol>
-        <symbol id="icon-moon" viewBox="0 0 24 24">
-          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
-        </symbol>
-        <symbol id="icon-copy" viewBox="0 0 24 24">
-          <rect x="9" y="9" width="11" height="11" /><path d="M15 6.5V4H4v11h2.5" />
-        </symbol>
-        <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5" /></symbol>
-      </defs>
-    </svg>
-  </body>
+function refillCoins() {
+  coins += 500;
+  addFeed("Bonus Refill", 500);
+}
+
+function filterGames(cat, btn) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  renderGrid(cat);
+}
+
+function renderGrid(cat = "all") {
+  const grid = document.getElementById("gameGrid");
+  const filtered = cat === "all" ? GAMES : GAMES.filter(g => g.cat === cat);
+  grid.innerHTML = filtered.map(g => `
+    <div class="game-card" onclick="openGame(${g.id})">
+      ${g.tag ? `<span class="game-tag">${g.tag}</span>` : ""}
+      <span class="game-icon">${g.icon}</span>
+      <div class="game-title">${g.name}</div>
+    </div>
+  `).join("");
+}
+
+function stake() { return baseStake * mult; }
+
+function openGame(id) {
+  activeGame = GAMES.find(g => g.id === id);
+  selectedOpt = 0;
+  document.getElementById("modalTitle").textContent = `${activeGame.icon} ${activeGame.name}`;
+  document.getElementById("resultMsg").textContent = "";
+  const stage = document.getElementById("gameStage");
+  const btn = document.getElementById("actionBtn");
+  btn.disabled = false;
+
+  if (activeGame.type === "slot") {
+    const s = activeGame.syms;
+    stage.innerHTML = `
+      <div style="font-size:0.8rem;color:#94a3b8;">Match 2 = 2x • Match 3 = 8x</div>
+      <div class="reels">
+        <div class="reel" id="r1">${s[0]}</div>
+        <div class="reel" id="r2">${s[1]}</div>
+        <div class="reel" id="r3">${s[2]}</div>
+      </div>
+    `;
+    btn.textContent = `SPIN (${stake()} 🪙)`;
+    btn.onclick = playSlot;
+  } else if (activeGame.type === "mines") {
+    setupMines();
+  } else if (activeGame.type === "crash") {
+    stage.innerHTML = `
+      <div style="font-size:3rem;margin-bottom:6px;" id="rocketIcon">🚀</div>
+      <div style="font-size:1.6rem;font-weight:900;color:#fbbf24;" id="crashMult">1.00x</div>
+      <div style="font-size:0.8rem;color:#94a3b8;margin-top:4px;">Launch & cash out before crash!</div>
+    `;
+    btn.textContent = `LAUNCH (${stake()} 🪙)`;
+    btn.onclick = startCrash;
+  } else if (activeGame.type === "flip") {
+    stage.innerHTML = `
+      <div style="font-size:3.2rem;margin-bottom:8px;" id="coinFace">🪙</div>
+      <div class="choice-row">
+        <button class="choice-btn selected" onclick="pickOpt(0, this)">HEADS (2x)</button>
+        <button class="choice-btn" onclick="pickOpt(1, this)">TAILS (2x)</button>
+      </div>
+    `;
+    btn.textContent = `FLIP (${stake()} 🪙)`;
+    btn.onclick = playFlip;
+  } else if (activeGame.type === "wheel") {
+    stage.innerHTML = `
+      <div style="font-size:3.4rem;margin-bottom:8px;" id="wheelIcon">${activeGame.icon}</div>
+      <div style="font-size:0.85rem;color:#94a3b8;">Prizes: 0x • 1.5x • 2x • 3x • 5x</div>
+    `;
+    btn.textContent = `DROP / SPIN (${stake()} 🪙)`;
+    btn.onclick = playWheel;
+  } else if (activeGame.type === "hilo") {
+    const cardVal = Math.floor(Math.random() * 11) + 2;
+    window._curCard = cardVal;
+    stage.innerHTML = `
+      <div style="font-size:0.8rem;color:#94a3b8;">Current Card (2–13)</div>
+      <div style="font-size:2.8rem;font-weight:900;margin:8px 0;color:#fbbf24;" id="cardVal">${cardVal}</div>
+      <div class="choice-row">
+        <button class="choice-btn selected" onclick="pickOpt(0, this)">HIGHER</button>
+        <button class="choice-btn" onclick="pickOpt(1, this)">LOWER</button>
+      </div>
+    `;
+    btn.textContent = `DEAL (${stake()} 🪙)`;
+    btn.onclick = playHiLo;
+  } else if (activeGame.type === "choice3") {
+    stage.innerHTML = `
+      <div style="font-size:2.6rem;margin-bottom:8px;">${activeGame.icon}</div>
+      <div class="choice-row">
+        ${activeGame.opts.map((o, idx) => `<button class="choice-btn ${idx===0?'selected':''}" onclick="pickOpt(${idx}, this)">${o}</button>`).join("")}
+      </div>
+    `;
+    btn.textContent = `BET (${stake()} 🪙)`;
+    btn.onclick = playChoice3;
+  } else if (activeGame.type === "dice") {
+    stage.innerHTML = `
+      <div style="font-size:3rem;margin-bottom:8px;" id="diceFace">🎲</div>
+      <div class="choice-row">
+        <button class="choice-btn selected" onclick="pickOpt(0, this)">SMALL (1-3)</button>
+        <button class="choice-btn" onclick="pickOpt(1, this)">BIG (4-6)</button>
+      </div>
+    `;
+    btn.textContent = `ROLL (${stake()} 🪙)`;
+    btn.onclick = playDice;
+  } else if (activeGame.type === "color") {
+    const cols = ["🔴 Red", "🟢 Green", "🔵 Blue"];
+    stage.innerHTML = `
+      <div style="font-size:2.6rem;margin-bottom:8px;" id="colorRes">🎨</div>
+      <div class="choice-row">
+        ${cols.map((c, idx) => `<button class="choice-btn ${idx===0?'selected':''}" onclick="pickOpt(${idx}, this)">${c}</button>`).join("")}
+      </div>
+    `;
+    btn.textContent = `ROLL COLOR (${stake()} 🪙)`;
+    btn.onclick = playColor;
+  }
+
+  document.getElementById("gameModal").classList.add("open");
+}
+
+function closeModal() {
+  if (window._crashTimer) clearInterval(window._crashTimer);
+  document.getElementById("gameModal").classList.remove("open");
+}
+
+function pickOpt(idx, el) {
+  selectedOpt = idx;
+  el.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected"));
+  el.classList.add("selected");
+}
+
+function chargeStake() {
+  const s = stake();
+  if (coins < s) {
+    setResult("Not enough coins! Tap +500 at top.", false);
+    return false;
+  }
+  coins -= s;
+  saveState();
+  return true;
+}
+
+function setResult(text, win) {
+  const el = document.getElementById("resultMsg");
+  el.textContent = text;
+  el.style.color = win ? "#10b981" : "#f87171";
+}
+
+function playSlot() {
+  if (!chargeStake()) return;
+  const s = activeGame.syms;
+  const a = s[Math.floor(Math.random()*s.length)];
+  const b = s[Math.floor(Math.random()*s.length)];
+  const c = s[Math.floor(Math.random()*s.length)];
+  document.getElementById("r1").textContent = a;
+  document.getElementById("r2").textContent = b;
+  document.getElementById("r3").textContent = c;
+  const bet = stake();
+  if (a === b && b === c) {
+    const win = bet * 8;
+    coins += win;
+    addFeed(activeGame.name, win - bet);
+    setResult(`JACKPOT! Won +${win} 🪙`, true);
+  } else if (a === b || b === c || a === c) {
+    const win = bet * 2;
+    coins += win;
+    addFeed(activeGame.name, win - bet);
+    setResult(`NICE PAIR! Won +${win} 🪙`, true);
+  } else {
+    addFeed(activeGame.name, -bet);
+    setResult(`No match (-${bet} 🪙)`, false);
+  }
+}
+
+function setupMines() {
+  const stage = document.getElementById("gameStage");
+  const btn = document.getElementById("actionBtn");
+  let active = false;
+  let hits = 0;
+  const bombIdx = Math.floor(Math.random() * 12);
+  stage.innerHTML = `<div class="mines-grid" id="minesGrid">${Array.from({length:12}, (_,i)=>`<div class="mine-tile" data-i="${i}">❓</div>`).join("")}</div>`;
+  btn.textContent = `START MINES (${stake()} 🪙)`;
+  btn.onclick = () => {
+    if (!active) {
+      if (!chargeStake()) return;
+      active = true;
+      hits = 0;
+      setResult("Tap tiles! Cash out anytime.", true);
+      btn.textContent = "CASH OUT (0 🪙)";
+      document.querySelectorAll(".mine-tile").forEach(tile => {
+        tile.onclick = () => {
+          if (!active || tile.classList.contains("safe")) return;
+          const idx = Number(tile.dataset.i);
+          if (idx === bombIdx) {
+            tile.classList.add("boom");
+            tile.textContent = "💥";
+            active = false;
+            addFeed("Mines Rush", -stake());
+            setResult("BOOM! Hit a mine.", false);
+            btn.textContent = "PLAY AGAIN";
+            btn.onclick = setupMines;
+          } else {
+            tile.classList.add("safe");
+            tile.textContent = "💎";
+            hits++;
+            const payout = Math.round(stake() * (1 + hits * 0.45));
+            btn.textContent = `CASH OUT (+${payout} 🪙)`;
+          }
+        };
+      });
+    } else if (hits > 0) {
+      const payout = Math.round(stake() * (1 + hits * 0.45));
+      coins += payout;
+      active = false;
+      addFeed("Mines Rush", payout - stake());
+      setResult(`Cashed out +${payout} 🪙!`, true);
+      btn.textContent = "PLAY AGAIN";
+      btn.onclick = setupMines;
+    }
+  };
+}
+
+function startCrash() {
+  if (!chargeStake()) return;
+  const btn = document.getElementById("actionBtn");
+  const multEl = document.getElementById("crashMult");
+  const crashAt = +(1.1 + Math.random() * 4.5).toFixed(2);
+  let cur = 1.00;
+  btn.textContent = "CASH OUT (1.00x)";
+  btn.onclick = () => {
+    clearInterval(window._crashTimer);
+    const win = Math.round(stake() * cur);
+    coins += win;
+    addFeed(activeGame.name, win - stake());
+    setResult(`Cashed out at ${cur.toFixed(2)}x (+${win} 🪙)!`, true);
+    btn.textContent = `LAUNCH (${stake()} 🪙)`;
+    btn.onclick = startCrash;
+  };
+  window._crashTimer = setInterval(() => {
+    cur = +(cur + 0.08).toFixed(2);
+    multEl.textContent = cur.toFixed(2) + "x";
+    btn.textContent = `CASH OUT (${Math.round(stake()*cur)} 🪙)`;
+    if (cur >= crashAt) {
+      clearInterval(window._crashTimer);
+      multEl.textContent = `CRASH @ ${crashAt}x 💥`;
+      addFeed(activeGame.name, -stake());
+      setResult(`Crashed at ${crashAt}x!`, false);
+      btn.textContent = `LAUNCH (${stake()} 🪙)`;
+      btn.onclick = startCrash;
+    }
+  }, 140);
+}
+
+function playFlip() {
+  if (!chargeStake()) return;
+  const res = Math.random() < 0.5 ? 0 : 1;
+  document.getElementById("coinFace").textContent = res === 0 ? "🟡 HEADS" : "⚪ TAILS";
+  const bet = stake();
+  if (res === selectedOpt) {
+    const win = bet * 2;
+    coins += win;
+    addFeed("Coin Flip", bet);
+    setResult(`YOU WON +${win} 🪙!`, true);
+  } else {
+    addFeed("Coin Flip", -bet);
+    setResult(`Missed (-${bet} 🪙)`, false);
+  }
+}
+
+function playWheel() {
+  if (!chargeStake()) return;
+  const mults = [0, 0, 1.5, 2, 3, 5];
+  const m = mults[Math.floor(Math.random()*mults.length)];
+  const bet = stake();
+  const win = Math.round(bet * m);
+  coins += win;
+  addFeed(activeGame.name, win - bet);
+  setResult(win > 0 ? `Landed ${m}x — Won +${win} 🪙!` : `Landed 0x (-${bet} 🪙)`, win > 0);
+}
+
+function playHiLo() {
+  if (!chargeStake()) return;
+  const next = Math.floor(Math.random() * 13) + 1;
+  const prev = window._curCard;
+  document.getElementById("cardVal").textContent = next;
+  window._curCard = next;
+  const won = (selectedOpt === 0 && next > prev) || (selectedOpt === 1 && next < prev);
+  const bet = stake();
+  if (won) {
+    const win = bet * 2;
+    coins += win;
+    addFeed(activeGame.name, bet);
+    setResult(`Card ${next} — Won +${win} 🪙!`, true);
+  } else {
+    addFeed(activeGame.name, -bet);
+    setResult(`Card ${next} — Lost (-${bet} 🪙)`, false);
+  }
+}
+
+function playChoice3() {
+  if (!chargeStake()) return;
+  const res = Math.floor(Math.random() * 3);
+  const bet = stake();
+  if (res === selectedOpt) {
+    const win = Math.round(bet * 2.5);
+    coins += win;
+    addFeed(activeGame.name, win - bet);
+    setResult(`${activeGame.opts[res]} wins! +${win} 🪙`, true);
+  } else {
+    addFeed(activeGame.name, -bet);
+    setResult(`${activeGame.opts[res]} won (-${bet} 🪙)`, false);
+  }
+}
+
+function playDice() {
+  if (!chargeStake()) return;
+  const roll = Math.floor(Math.random() * 6) + 1;
+  document.getElementById("diceFace").textContent = `🎲 ${roll}`;
+  const isBig = roll >= 4 ? 1 : 0;
+  const bet = stake();
+  if (isBig === selectedOpt) {
+    const win = bet * 2;
+    coins += win;
+    addFeed("Sic Bo Dice", bet);
+    setResult(`Rolled ${roll} — Won +${win} 🪙!`, true);
+  } else {
+    addFeed("Sic Bo Dice", -bet);
+    setResult(`Rolled ${roll} — Lost (-${bet} 🪙)`, false);
+  }
+}
+
+function playColor() {
+  if (!chargeStake()) return;
+  const cols = ["🔴 Red", "🟢 Green", "🔵 Blue"];
+  const res = Math.floor(Math.random() * 3);
+  document.getElementById("colorRes").textContent = cols[res];
+  const bet = stake();
+  if (res === selectedOpt) {
+    const win = bet * 3;
+    coins += win;
+    addFeed("Color Game", win - bet);
+    setResult(`${cols[res]}! Won +${win} 🪙`, true);
+  } else {
+    addFeed("Color Game", -bet);
+    setResult(`${cols[res]} — Lost (-${bet} 🪙)`, false);
+  }
+}
+
+saveState();
+renderGrid();
+renderFeed();
+</script>
+</body>
 </html>
